@@ -34,9 +34,11 @@
     # Let home manager install and manage itself
     programs.home-manager.enable = true;
 
+    programs.man.generateCaches = false;
+
     # Home manager configuration
     home = {
-      stateVersion = lib.mkDefault "23.11";
+      stateVersion = lib.mkDefault "26.05";
       sessionVariables = {
         SHELL = "fish";
         EDITOR = lib.mkForce "nvim";
