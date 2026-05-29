@@ -5,7 +5,8 @@
   programs.nixvim = {
     enable = true;
     enableMan = true;
-    defaultEditor = false;
+    defaultEditor = true;
+    version.enableNixpkgsReleaseCheck = false;
 
     clipboard.register = "unnamedplus"; # Use system clipboard
 
@@ -44,6 +45,20 @@
         servers = {
           # Nix
           nixd.enable = true;
+
+          # C#
+          omnisharp = {
+            enable = true;
+            settings = {
+              RoslynExtensionsOptions = {
+                EnableImportCompletion = true;
+                EnableAnalyzersSupport = true;
+              };
+              FormattingOptions = {
+                EnableEditorConfigSupport = true;
+              };
+            };
+          };
 
           # F#
           fsautocomplete = {
@@ -421,6 +436,11 @@
       {
         event = [ "FileType" ];
         pattern = [ "fsharp" ];
+        command = "setlocal shiftwidth=4 softtabstop=4";
+      }
+      {
+        event = [ "FileType" ];
+        pattern = [ "cs" ];
         command = "setlocal shiftwidth=4 softtabstop=4";
       }
     ];

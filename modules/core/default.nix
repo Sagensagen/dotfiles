@@ -18,7 +18,6 @@
     ./bat.nix
     ./direnv.nix
     ./nixvim
-    ./helix.nix
     ./stylix.nix
     ./vscode.nix
   ];
@@ -40,7 +39,7 @@
       stateVersion = lib.mkDefault "23.11";
       sessionVariables = {
         SHELL = "fish";
-        EDITOR = lib.mkForce "hx";
+        EDITOR = lib.mkForce "nvim";
       };
     };
 
