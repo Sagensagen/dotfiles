@@ -355,35 +355,37 @@
       conform-nvim = {
         enable = true;
 
-        formatOnSave = builtins.readFile ./lua/formatOnSave.lua;
+        settings = {
+          format_on_save.__raw = builtins.readFile ./lua/formatOnSave.lua;
 
-        formattersByFt = {
-          nix = [ "nixfmt" ];
-          lua = [ "stylua" ];
-          python = [
-            "isort"
-            "black"
-          ];
-          javascript = [ "prettierd" ];
-          typescript = [ "prettierd" ];
-          javascriptreact = [ "prettierd" ];
-          typescriptreact = [ "prettierd" ];
-          css = [ "prettierd" ];
-          html = [ "prettierd" ];
-          json = [ "prettierd" ];
-          yaml = [ "prettierd" ];
-          markdown = [ "prettierd" ];
-          go = [
-            "goimports-reviser"
-            "gofumpt"
-          ];
+          formatters_by_ft = {
+            nix = [ "nixfmt" ];
+            lua = [ "stylua" ];
+            python = [
+              "isort"
+              "black"
+            ];
+            javascript = [ "prettierd" ];
+            typescript = [ "prettierd" ];
+            javascriptreact = [ "prettierd" ];
+            typescriptreact = [ "prettierd" ];
+            css = [ "prettierd" ];
+            html = [ "prettierd" ];
+            json = [ "prettierd" ];
+            yaml = [ "prettierd" ];
+            markdown = [ "prettierd" ];
+            go = [
+              "goimports-reviser"
+              "gofumpt"
+            ];
+          };
         };
       };
 
       # Display color code colors
-      nvim-colorizer = {
+      colorizer = {
         enable = true;
-        fileTypes = [ "*" ];
+        settings.filetypes = [ "*" ];
       };
 
       # Notification UI

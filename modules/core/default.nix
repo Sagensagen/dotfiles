@@ -61,6 +61,8 @@
         zip
         unzip
         xsel
+        hubble
+        cilium-cli
         ;
     };
   };
