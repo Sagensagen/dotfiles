@@ -17,7 +17,20 @@
       hms = "home-manager switch --flake ~/dotfiles";
       kcd = "kubectl config set-context --current --namespace";
     };
+    functions = {
+      # Function name
+      watchdns = ''
+        if test (count $argv) -eq 0
+          echo "Usage: watchdns <hostname>"
+          return 1
+        end
 
+        while true
+          dig +short $argv[1]
+          sleep 5
+        end
+      '';
+    };
     interactiveShellInit = ''
       set fish_greeting
       set fish_color_param blue
